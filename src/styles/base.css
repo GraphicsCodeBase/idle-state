@@ -1,0 +1,59 @@
+/* Sizes use cqw: 1cqw = 1% of the stage width, so the layout scales like a game. */
+:root { color-scheme: dark; --slant: 14deg; --pick: #f5e11b; }
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { background: #000; color: #fff; font-family: Kanit, sans-serif; font-weight: 600; overflow: hidden; }
+#root { display: grid; place-items: center; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+em, i { font-style: normal; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.stage {
+  position: relative; overflow: hidden; container-type: size; background: #08090a;
+  width: min(100vw, 100vh * 16 / 9); aspect-ratio: 16 / 9; user-select: none;
+}
+.stage3d, .screen, .backdrop, .wipe { position: absolute; inset: 0; }
+.stage3d, .screen, .backdrop { pointer-events: none; }
+.screen > * { pointer-events: auto; }
+
+/* ---------- backdrop ---------- */
+.lettering { position: absolute; inset: -20% -10%; transform: rotate(-11deg); font: italic 900 15cqw/0.86 Kanit, sans-serif; white-space: nowrap; color: #15171a; }
+.lettering span { display: block; }
+.lettering span:nth-child(even) { color: transparent; -webkit-text-stroke: 0.12cqw #1d2024; margin-left: -22cqw; }
+.strips { position: absolute; inset: -12% auto -12% -5cqw; width: 48cqw; transform: rotate(-12deg); display: flex; gap: 2cqw; animation: strips-in 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes strips-in { from { translate: -12cqw 0; } }
+.strip { width: 11cqw; overflow: hidden; }
+.strip.light { background: color-mix(in srgb, var(--accent) 34%, #10141c); color: var(--accent); }
+.strip.dark { background: color-mix(in srgb, var(--accent) 20%, #10141c); color: color-mix(in srgb, var(--accent) 62%, #10141c); }
+.strip.film { width: 8cqw; background: repeating-linear-gradient(#000 0 6cqw, #1b1d20 6cqw 6.3cqw); border-inline: 1cqw dotted #25282c; color: transparent; }
+.strip-scroll { animation: scroll 26s linear infinite; will-change: transform; }
+.strip.dark .strip-scroll { animation-direction: reverse; }
+@keyframes scroll { to { transform: translateY(-50%); } }
+.strip-art { display: grid; justify-items: center; gap: 2cqw; padding-bottom: 2cqw; }
+.strip-art b { font: italic 900 4.4cqw/1 Kanit, sans-serif; writing-mode: vertical-rl; }
+.disc { width: 8cqw; height: 8cqw; border-radius: 50%; background: radial-gradient(circle, transparent 0 14%, currentColor 15% 34%, transparent 35% 39%, currentColor 40% 70%, transparent 71%); }
+.block { width: 7.4cqw; height: 6cqw; border-radius: 0.9cqw; background: currentColor; }
+.block.tall { height: 11cqw; }
+.star { width: 6cqw; height: 6cqw; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* ---------- wipe ---------- */
+.wipe { z-index: 5; overflow: hidden; }
+/* 140% wide: the middle 100% is solid, with a chevron point on the leading side. */
+.chev { position: absolute; top: 0; bottom: 0; left: -20%; width: 140%; clip-path: polygon(14% 0, 100% 0, 86% 50%, 100% 100%, 14% 100%, 0 50%); will-change: transform; }
+.c1 { background: var(--accent); }
+.c2 { background: color-mix(in srgb, var(--accent) 52%, #18324a); }
+.c3 { background: color-mix(in srgb, var(--accent) 16%, #1d2b42); }
+.wipe-strip { position: absolute; inset: calc(50% - 1.5cqw) 0 auto; height: 3cqw; display: grid; place-items: center; background: #000; font: italic 900 1.4cqw/1 Kanit, sans-serif; }
+
+/* ---------- debug and errors ---------- */
+.debug { position: absolute; z-index: 6; right: 12px; bottom: 12px; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; font: 600 12px/1.4 ui-monospace, Consolas, monospace; }
+.debug button { padding: 5px 10px; border-radius: 6px; background: #23262b; border: 1px solid #555a62; }
+.debug-body { width: 290px; max-height: calc(100cqh - 70px); overflow: auto; padding: 12px; display: grid; gap: 8px; border-radius: 8px; background: #0c0d0ff2; border: 1px solid #3d4148; }
+.debug pre { font: inherit; white-space: pre-wrap; color: #a8f0b0; }
+.debug label { display: grid; grid-template-columns: 1fr auto; }
+.debug input[type="range"] { grid-column: 1 / -1; width: 100%; }
+.debug .check { grid-template-columns: auto 1fr; gap: 8px; }
+.debug-actions { display: flex; gap: 8px; }
+.crash { position: relative; z-index: 4; max-width: 520px; margin: 18% 4%; padding: 20px; display: grid; gap: 10px; border-radius: 10px; background: #2a1011; border: 1px solid #e0402f; }
+.crash button { justify-self: start; padding: 6px 14px; border-radius: 6px; background: #a82a1c; }
